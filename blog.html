@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Soporte - Blog Técnico</title>
+    <!-- FontAwesome para iconos limpios y modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: #0b0e14;
+        }
+
+        /* --- MENÚ DE OPCIONES PREMIUM --- */
+        nav {
+            width: 280px;
+            height: 100vh;
+            background: rgba(36, 43, 56, 0.95); /* Color base original optimizado */
+            backdrop-filter: blur(10px);
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+        }
+
+        nav h2 {
+            color: #00e5ff;
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Contenedor interno para manejar el scroll si hay muchas opciones */
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            height: 100%;
+        }
+
+        nav a {
+            color: #bdc3c7;
+            text-decoration: none;
+            padding: 12px 16px;
+            background-color: rgba(47, 57, 73, 0.6);
+            border-radius: 12px;
+            text-align: left; /* Alineado a la izquierda para un look corporativo */
+            font-size: 13.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid transparent;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); /* Transición premium ultra fluida */
+            box-sizing: border-box;
+        }
+
+        /* Efecto Hover Premium */
+        nav a:hover {
+            background-color: rgba(47, 57, 73, 0.9);
+            color: #ffffff;
+            border-color: rgba(0, 229, 255, 0.25);
+            padding-left: 22px; /* Sutil desplazamiento dinámico */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Botón Activo (Blog) - Estilo Premium */
+        .active-btn {
+            background: linear-gradient(90deg, #00bcd4, #00e5ff) !important;
+            color: white !important;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4) !important;
+        }
+        
+        .active-btn:hover {
+            padding-left: 22px !important; /* Mantiene la consistencia */
+            opacity: 0.95;
+        }
+
+        /* Botón Soporte en Vivo - Estilo Premium */
+        .soporte-btn {
+            background-color: transparent !important;
+            border: 1px solid #00bcd4 !important;
+            color: #00e5ff !important;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .soporte-btn:hover {
+            background: linear-gradient(90deg, rgba(0, 188, 212, 0.15), rgba(0, 229, 255, 0.15)) !important;
+            color: #ffffff !important;
+            border-color: #00e5ff !important;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.25);
+        }
+
+        /* ÁREA DE CONTENIDO */
+        main {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+            min-height: 100vh;
+            background-image: url('pexels-rachel-claire-7263345.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* LOGO EN LA ESQUINA SUPERIOR DERECHA */
+        .logo-esquina-derecha {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #00bcd4;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.4);
+            background-color: white;
+            z-index: 10;
+        }
+
+        .logo-esquina-derecha img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-header { width: 95%; max-width: 900px; margin-bottom: 25px; }
+
+        .blog-container {
+            width: 95%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* DISEÑO DE TARJETAS PREMIUM */
+        .post-card {
+            background: white;
+            display: flex;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            min-height: 160px;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+        }
+
+        /* Cuadro azul del icono con gradiente interactivo */
+        .post-icon-box {
+            background: linear-gradient(135deg, #4da3d4, #242b38);
+            width: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            transition: 0.3s;
+        }
+
+        .post-card:hover .post-icon-box {
+            background: linear-gradient(135deg, #00bcd4, #242b38);
+        }
+
+        .firma-creador {
+            position: fixed;
+            bottom: 8px;
+            right: 15px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 3000;
+            pointer-events: none;
+        }
+
+        .post-icon-box i { 
+            font-size: 55px; 
+            color: white; 
+            transition: transform 0.3s ease;
+        }
+
+        .post-card:hover .post-icon-box i {
+            transform: scale(1.1);
+        }
+
+        /* Rotación especial para la escoba */
+        .fa-broom { transform: rotate(-15deg); }
+        .post-card:hover .fa-broom { transform: scale(1.1) rotate(-5deg) !important; }
+
+        /* Texto de la tarjeta */
+        .post-info { padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+        .post-info h3 { margin: 0 0 8px 0; color: #242b38; font-size: 21px; font-weight: 700; }
+
+        .post-info p { margin: 0 0 18px 0; color: #555; font-size: 14px; line-height: 1.5; }
+
+        /* BOTONES MODERNIZADOS */
+        .btn-more {
+            align-self: flex-start;
+            padding: 9px 20px;
+            background-color: #f1f3f4;
+            color: #3c4043;
+            border: 1px solid #dadce0;
+            border-radius: 10px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-more:hover { 
+            background-color: #e8eaed; 
+            border-color: #bdc1c6;
+            color: #1a73e8;
+        }
+
+        /* Botón de imagen renovado */
+        .btn-img-view {
+            background-color: #e0a800 !important;
+            border-color: #d39e00 !important;
+            color: white !important;
+        }
+
+        .btn-img-view:hover {
+            background-color: #c69500 !important;
+            border-color: #b38600 !important;
+            transform: scale(1.02);
+        }
+
+        /* VENTANA EMERGENTE (MODAL RE-ESTILIZADO) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(11, 14, 20, 0.85); 
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px); 
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 550px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            animation: emergeModal 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        @keyframes emergeModal {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            transition: 0.2s;
+        }
+
+        .close-btn:hover { color: #ff3333; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>APEX SOPORTE</h2>
+        <div class="menu-items">
+            <a href="index.html"><i class="fas fa-home" style="width: 18px;"></i> Inicio</a>
+            <a href="servicios.html"><i class="fas fa-layer-group" style="width: 18px;"></i> Servicios</a>
+            <a href="precios.html"><i class="fas fa-tags" style="width: 18px;"></i> Precios</a>
+            <a href="galeria.html"><i class="fas fa-images" style="width: 18px;"></i> Galería</a>
+            <a href="acerca.html"><i class="fas fa-user-friends" style="width: 18px;"></i> Acerca de</a>
+            <a href="blog.html" class="active-btn"><i class="fas fa-newspaper" style="width: 18px;"></i> Blog Técnico</a>
+            <a href="faq.html"><i class="fas fa-question-circle" style="width: 18px;"></i> Preguntas Frecuentes</a>
+            <a href="testimonios.html"><i class="fas fa-star" style="width: 18px;"></i> Testimonios</a>
+            <a href="herramientas.html"><i class="fas fa-tools" style="width: 18px;"></i> Herramientas</a>
+            <a href="reporte.html"><i class="fas fa-bug" style="width: 18px;"></i> Reporte de Falla</a>
+            <a href="soporte.html" class="soporte-btn"><i class="fas fa-headset" style="width: 18px;"></i> Soporte en Vivo</a>
+            <a href="contacto.html" style="margin-top: auto;"><i class="fas fa-envelope" style="width: 18px;"></i> Contacto</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="logo-esquina-derecha">
+            <img src="vector-technical-support-glyph-icons.jpg" alt="Logo">
+        </div>
+
+        <div class="blog-header">
+            <h1 style="color: white; font-family: 'Segoe UI', sans-serif; margin-top: 10px; font-weight: 800;">Blog Técnico 📝</h1>
+        </div>
+
+        <div class="blog-container">
+            
+            <div class="post-card">
+                <div class="post-icon-box"><i class="fas fa-rocket"></i></div>
+                <div class="post-info">
+                    <h3>¿PC Lenta? 5 tips para acelerarla</h3>
+                    <p>Aprende cómo limpiar archivos temporales y gestionar los programas de inicio para que tu computadora vuele.</p>
+                    
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn-more" onclick="abrirModal('¿PC Lenta?', 'Para acelerar tu PC de inmediato: \n\n1. Borra archivos temporales usando %temp%.\n2. Desactiva programas de inicio pesado en el Administrador de tareas.\n3. Libera espacio en tu disco duro principal.\n4. Desinstala programas que ya no utilices.\n5. Si usas un HDD, considera cambiar a un disco SSD.\n6. Borrar la basura temporal.\n7. Cierre pestañas del navegador.\n8. Quita las animaciones visuales.\n9. Desinstala lo que no usas.\n10. Reinicia la pc una vez al día.')">
+                            <i class="fas fa-book-open"></i> Leer más
+                        </button>
+                        
+                        <button type="button" class="btn-more btn-img-view" onclick="abrirModalImagenes('Evidencias de Optimización', 'portada-mantenimiento-correctivo-800x800.jpg')">
+                            <i class="fas fa-image"></i> Ver Imagen
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-icon-box"><i class="fas fa-shield-alt"></i></div>
+                <div class="post-info">
+                    <h3>Mejores Antivirus 2026</h3>
+                    <p>Analizamos las mejores opciones gratuitas y de pago para mantener tus archivos a salvo de amenazas.</p>
+                    
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn-more" onclick="abrirModal('Antivirus Recomendados', 'Nuestras sugerencias para este año: \n\n- Malwarebytes: Ideal para limpiezas de software malicioso profundo.\n- Kaspersky: Excelente protección y muy ligero para el sistema.\n- Bitdefender: Protección máxima en tiempo real.\n- Windows Defender: La opción gratuita más sólida si se mantiene al día.\n- Avast: Es muy segura es considerado año tras año uno de los mejores.\n- Norton: Es un clásico que ofrece una protección impecable.\n- ESETNOD32: Lo conoce todo el mundo por es un virus muy potente.')">
+                            <i class="fas fa-book-open"></i> Leer más
+                        </button>
+                        
+                        <button type="button" class="btn-more btn-img-view" onclick="abrirModalImagenes('Capturas de Seguridad', 'vceBkcnGsT9hdDS3kL7Fk9-2000-80.jpg')">
+                            <i class="fas fa-image"></i> Ver Imagen
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-icon-box"><i class="fas fa-broom"></i></div>
+                <div class="post-info">
+                    <h3>Importancia del Mantenimiento Físico</h3>
+                    <p>¿Sabías que el polvo es el peor enemigo de tu procesador? Te explicamos por qué limpiar tu laptop cada 6 meses.</p>
+                    
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn-more" onclick="abrirModal('Mantenimiento Físico', 'El polvo causa daños irreversibles. He aquí por qué limpiar tu equipo: \n\n1. Evita el sobrecalentamiento que quema circuitos.\n2. Previene que la pasta térmica se seque antes de tiempo.\n3. Alarga la vida de tus ventiladores.\n4. Evita que la PC se apague sola por exceso de calor.\n5. Cambio de pasta térmica.\n6. Nunca tapes las rejillas de la ventilación.\n7. Usa alcohol correcto para limpiar.\n8. Limpieza de teclado y pantalla.\n9. Desconecta todo antes de tocar por dentro.\n10. No tener expuesto al agua o cosas líquidas.')">
+                            <i class="fas fa-book-open"></i> Leer más
+                        </button>
+                        
+                        <button type="button" class="btn-more btn-img-view" onclick="abrirModalImagenes('Mantenimiento Preventivo', 'Fixnow-Cat-Cover-Page-3.jpg')">
+                            <i class="fas fa-image"></i> Ver Imagen
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="miModal" class="modal-overlay">
+            <div class="modal-content">
+                <span class="close-btn" onclick="cerrarModal()">&times;</span>
+                <h2 id="modalTitulo" style="color: #242b38; border-bottom: 2px solid #00bcd4; padding-bottom: 10px; font-weight: 700;"></h2>
+                <p id="modalTexto" style="color: #444; line-height: 1.6; white-space: pre-line; margin-top: 20px; font-size: 15px; max-height: 350px; overflow-y: auto; padding-right: 5px;"></p>
+            </div>
+        </div>
+
+        <div id="miModalImagenes" class="modal-overlay">
+            <div class="modal-content" style="background: #242b38; text-align: center; max-width: 600px;">
+                <span class="close-btn" onclick="cerrarModalImagenes()" style="color: #bbb;">&times;</span>
+                <h2 id="modalTituloImg" style="color: #00e5ff; border-bottom: 2px solid #00bcd4; padding-bottom: 10px; font-family: sans-serif; margin-top: 5px; font-weight: 600;"></h2>
+                <img id="modalFotoGrande" src="" alt="Evidencia" style="width: 100%; max-height: 400px; object-fit: contain; border-radius: 10px; margin-top: 20px; border: 2px solid #00bcd4; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+            </div>
+        </div>
+
+        <div class="firma-creador">creador por Santiago Hernandez Hernandez</div>
+
+    </main>
+
+    <script>
+        // Modal de Texto
+        function abrirModal(titulo, texto) {
+            document.getElementById("modalTitulo").innerText = titulo;
+            document.getElementById("modalTexto").innerText = texto;
+            document.getElementById("miModal").style.display = "flex";
+        }
+
+        function cerrarModal() {
+            document.getElementById("miModal").style.display = "none";
+        }
+
+        // Modal de Imágenes
+        function abrirModalImagenes(titulo, rutaImagen) {
+            document.getElementById("modalTituloImg").innerText = titulo;
+            document.getElementById("modalFotoGrande").src = rutaImagen;
+            document.getElementById("miModalImagenes").style.display = "flex";
+        }
+
+        function cerrarModalImagenes() {
+            document.getElementById("miModalImagenes").style.display = "none";
+        }
+
+        // Cerrar haciendo clic afuera
+        window.onclick = function(event) {
+            var modalTexto = document.getElementById("miModal");
+            var modalImg = document.getElementById("miModalImagenes");
+            
+            if (event.target == modalTexto) {
+                modalTexto.style.display = "none";
+            }
+            if (event.target == modalImg) {
+                modalImg.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

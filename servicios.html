@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Soporte - Servicios</title>
+    <!-- FontAwesome para iconos limpios y modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: #0b0e14;
+        }
+
+        /* --- MENÚ DE OPCIONES PREMIUM --- */
+        nav {
+            width: 280px;
+            height: 100vh;
+            background: rgba(36, 43, 56, 0.95); /* Color base original optimizado */
+            backdrop-filter: blur(10px);
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+        }
+
+        nav h2 {
+            color: #00e5ff;
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Contenedor interno para manejar el scroll si hay muchas opciones */
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            height: 100%;
+        }
+
+        nav a {
+            color: #bdc3c7;
+            text-decoration: none;
+            padding: 12px 16px;
+            background-color: rgba(47, 57, 73, 0.6);
+            border-radius: 12px;
+            text-align: left; /* Alineado a la izquierda para un look corporativo */
+            font-size: 13.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid transparent;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); /* Transición premium ultra fluida */
+            box-sizing: border-box;
+        }
+
+        /* Efecto Hover Premium */
+        nav a:hover {
+            background-color: rgba(47, 57, 73, 0.9);
+            color: #ffffff;
+            border-color: rgba(0, 229, 255, 0.25);
+            padding-left: 22px; /* Sutil desplazamiento dinámico */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Botón Activo (Servicios) - Estilo Premium */
+        .active-btn {
+            background: linear-gradient(90deg, #00bcd4, #00e5ff) !important;
+            color: white !important;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4) !important;
+        }
+        
+        .active-btn:hover {
+            padding-left: 22px !important; /* Mantiene la consistencia */
+            opacity: 0.95;
+        }
+
+        /* Botón Soporte en Vivo - Estilo Premium */
+        .soporte-btn {
+            background-color: transparent !important;
+            border: 1px solid #00bcd4 !important;
+            color: #00e5ff !important;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .soporte-btn:hover {
+            background: linear-gradient(90deg, rgba(0, 188, 212, 0.15), rgba(0, 229, 255, 0.15)) !important;
+            color: #ffffff !important;
+            border-color: #00e5ff !important;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.25);
+        }
+
+        /* FONDO Y CONTENIDO PRINCIPAL */
+        main {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+            min-height: 100vh;
+            background-image: url('pexels-rachel-claire-7263345.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* LOGO EN LA ESQUINA SUPERIOR DERECHA */
+        .logo-esquina-derecha {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #00bcd4;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.4);
+            background-color: white;
+            z-index: 10;
+        }
+
+        .logo-esquina-derecha img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Etiqueta superior de versión */
+        .badge-version {
+            background-color: rgba(0, 188, 212, 0.15);
+            color: #00e5ff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 188, 212, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .firma-creador {
+            position: fixed;
+            bottom: 8px;
+            right: 15px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 3000;
+            pointer-events: none;
+        }
+
+        /* CONTENEDOR DE SERVICIOS */
+        .card-services {
+            background: white;
+            width: 95%;
+            max-width: 1050px;
+            padding: 45px 35px;
+            border-radius: 24px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+            border-top: 10px solid #00bcd4;
+            box-sizing: border-box;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        /* CAJAS DE SERVICIO MEJORADAS */
+        .service-box {
+            background-color: #f8f9fa;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            border-bottom: 4px solid #242b38;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .service-box:hover {
+            border-bottom: 4px solid #00bcd4;
+            transform: translateY(-5px);
+            background-color: #fff;
+            box-shadow: 0 10px 25px rgba(0, 188, 212, 0.15);
+        }
+
+        /* Contenedor circular para los iconos */
+        .service-box .icon-container {
+            width: 75px;
+            height: 75px;
+            background-color: #e0f7fa;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .service-box:hover .icon-container {
+            background-color: #00bcd4;
+        }
+
+        .service-box i {
+            font-size: 32px;
+            color: #00bcd4;
+            transition: 0.3s;
+        }
+
+        .service-box:hover i {
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .service-box h3 {
+            margin: 10px 0;
+            color: #242b38;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .service-box p {
+            font-size: 13.5px;
+            color: #555;
+            line-height: 1.6;
+            margin: 0;
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>APEX SOPORTE</h2>
+        <div class="menu-items">
+            <a href="index.html"><i class="fas fa-home" style="width: 18px;"></i> Inicio</a>
+            <a href="servicios.html" class="active-btn"><i class="fas fa-layer-group" style="width: 18px;"></i> Servicios</a>
+            <a href="precios.html"><i class="fas fa-tags" style="width: 18px;"></i> Precios</a>
+            <a href="galeria.html"><i class="fas fa-images" style="width: 18px;"></i> Galería</a>
+            <a href="acerca.html"><i class="fas fa-user-friends" style="width: 18px;"></i> Acerca de</a>
+            <a href="blog.html"><i class="fas fa-newspaper" style="width: 18px;"></i> Blog Técnico</a>
+            <a href="faq.html"><i class="fas fa-question-circle" style="width: 18px;"></i> Preguntas Frecuentes</a>
+            <a href="testimonios.html"><i class="fas fa-star" style="width: 18px;"></i> Testimonios</a>
+            <a href="herramientas.html"><i class="fas fa-tools" style="width: 18px;"></i> Herramientas</a>
+            <a href="reporte.html"><i class="fas fa-bug" style="width: 18px;"></i> Reporte de Falla</a>
+            <a href="soporte.html" class="soporte-btn"><i class="fas fa-headset" style="width: 18px;"></i> Soporte en Vivo</a>
+            <a href="contacto.html" style="margin-top: auto;"><i class="fas fa-envelope" style="width: 18px;"></i> Contacto</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="logo-esquina-derecha">
+            <img src="vector-technical-support-glyph-icons.jpg" alt="Logo">
+        </div>
+
+        <span class="badge-version">Apex Soporte v2.0</span>
+
+        <div class="card-services">
+            <h1 style="color: #242b38; text-align: center; margin: 0 0 10px 0; font-size: 32px; font-weight: 800;">Nuestros Servicios Especializados 🛠️</h1>
+            <p style="text-align: center; color: #666; font-size: 16px; margin: 0;">Soluciones técnicas con la mejor calidad y rapidez.</p>
+
+            <div class="services-grid">
+                
+                <div class="service-box">
+                    <div class="icon-container">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Mantenimiento</h3>
+                    <p>Limpieza física completa, cambio de pasta térmica de alta calidad y optimización interna de hardware. Se recomienda realizar un mantenimiento preventivo cada 6 meses, acompañado de actualizaciones periódicas de software para evitar fallas críticas y pérdida de datos en tu equipo.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="icon-container">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3>Eliminación de Virus</h3>
+                    <p>Detección y desinfección profunda de Malware, Spyware and Troyanos sin poner en riesgo tu información. Configuramos herramientas y descargas desde páginas oficiales de Microsoft para proteger tus datos personales y asegurar que el sistema no sufra de congelamientos o ralentizaciones.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="icon-container">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Formateo e Instalación</h3>
+                    <p>Reinstalación limpia del Sistema Operativo con controladores completamente actualizados y la paquetería de Office lista. Este proceso elimina errores graves del disco duro desde raíz. Te ayudamos con el respaldo previo de tus documentos en una memoria USB para mantenerlos a salvo.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="icon-container">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Redes y Conectividad</h3>
+                    <p>Configuración avanzada de routers, extensores y repetidores de señal WiFi, junto con cableado estructurado para el hogar o la oficina. Optimizar tus tecnologías alámbricas e inalámbricas es fundamental hoy en día para asegurar el intercambio de información y una navegación fluida en tiempo real.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="firma-creador">creador por Santiago Hernandez Hernandez</div>
+    </main>
+
+</body>
+</html>

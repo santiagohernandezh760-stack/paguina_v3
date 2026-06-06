@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Soporte - Contacto</title>
+    <!-- FontAwesome para iconos limpios y modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: #0b0e14;
+        }
+
+        /* --- MENÚ DE OPCIONES PREMIUM --- */
+        nav {
+            width: 280px;
+            height: 100vh;
+            background: rgba(36, 43, 56, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+        }
+
+        nav h2 {
+            color: #00e5ff;
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Contenedor interno para manejo de scroll */
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            height: 100%;
+        }
+
+        nav a {
+            color: #bdc3c7;
+            text-decoration: none;
+            padding: 12px 16px;
+            background-color: rgba(47, 57, 73, 0.6);
+            border-radius: 12px;
+            text-align: left;
+            font-size: 13.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid transparent;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-sizing: border-box;
+        }
+
+        /* Efecto Hover Premium */
+        nav a:hover {
+            background-color: rgba(47, 57, 73, 0.9);
+            color: #ffffff;
+            border-color: rgba(0, 229, 255, 0.25);
+            padding-left: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Botón Activo (Contacto) - Estilo Premium en la parte inferior */
+        .active-btn {
+            background: linear-gradient(90deg, #00bcd4, #00e5ff) !important;
+            color: white !important;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4) !important;
+        }
+        
+        .active-btn:hover {
+            padding-left: 22px !important;
+            opacity: 0.95;
+        }
+
+        /* Botón Soporte en Vivo - Estilo Premium */
+        .soporte-btn {
+            background-color: transparent !important;
+            border: 1px solid #00bcd4 !important;
+            color: #00e5ff !important;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .soporte-btn:hover {
+            background: linear-gradient(90deg, rgba(0, 188, 212, 0.15), rgba(0, 229, 255, 0.15)) !important;
+            color: #ffffff !important;
+            border-color: #00e5ff !important;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.25);
+        }
+
+        /* FONDO Y CONTENIDO PRINCIPAL */
+        main {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+            min-height: 100vh;
+            background-image: url('pexels-rachel-claire-7263345.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* LOGO EN LA ESQUINA SUPERIOR DERECHA */
+        .logo-esquina-derecha {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #00bcd4;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.4);
+            background-color: white;
+            z-index: 10;
+        }
+
+        .logo-esquina-derecha img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .firma-creador {
+            position: fixed;
+            bottom: 8px;
+            right: 15px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 3000;
+            pointer-events: none;
+        }
+
+        /* TARJETA DE CONTACTO REESTRUCTURADA */
+        .card-contact {
+            background: rgba(255, 255, 255, 0.96);
+            width: 95%;
+            max-width: 850px;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            border-top: 10px solid #00bcd4;
+            box-sizing: border-box;
+        }
+
+        /* DISEÑO GRID EN DOS COLUMNAS */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* COLUMNA IZQUIERDA: DATOS DE CONTACTO */
+        .contact-info-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-item i {
+            font-size: 20px;
+            color: #00bcd4;
+            background-color: #f0fafb;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid #e0f7fa;
+            flex-shrink: 0;
+        }
+
+        .info-text h3 {
+            margin: 0;
+            font-size: 14px;
+            color: #242b38;
+        }
+
+        .info-text p {
+            margin: 2px 0 0 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* COLUMNA DERECHA: FORMULARIO */
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background-color: #f8f9fa;
+            transition: 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: #00bcd4;
+            background-color: white;
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 14px;
+            background-color: #242b38;
+            color: #00e5ff;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(36, 43, 56, 0.2);
+        }
+
+        .btn-send:hover {
+            background-color: #00bcd4;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 188, 212, 0.3);
+        }
+
+        /* REDES SOCIALES UNIFICADAS AL PANEL */
+        .social-box {
+            border-top: 2px dashed #e2e8f0;
+            padding-top: 20px;
+            margin-top: auto;
+        }
+
+        .social-box h4 {
+            margin: 0 0 15px 0;
+            color: #242b38;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .social-icons i {
+            font-size: 26px;
+            color: #242b38;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px) scale(1.15);
+        }
+        
+        .social-icons a:hover i {
+            color: #00bcd4;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>APEX SOPORTE</h2>
+        <div class="menu-items">
+            <a href="index.html"><i class="fas fa-home" style="width: 18px;"></i> Inicio</a>
+            <a href="servicios.html"><i class="fas fa-layer-group" style="width: 18px;"></i> Servicios</a>
+            <a href="precios.html"><i class="fas fa-tags" style="width: 18px;"></i> Precios</a>
+            <a href="galeria.html"><i class="fas fa-images" style="width: 18px;"></i> Galería</a>
+            <a href="acerca.html"><i class="fas fa-user-friends" style="width: 18px;"></i> Acerca de</a>
+            <a href="blog.html"><i class="fas fa-newspaper" style="width: 18px;"></i> Blog Técnico</a>
+            <a href="faq.html"><i class="fas fa-question-circle" style="width: 18px;"></i> Preguntas Frecuentes</a>
+            <a href="testimonios.html"><i class="fas fa-star" style="width: 18px;"></i> Testimonios</a>
+            <a href="herramientas.html"><i class="fas fa-tools" style="width: 18px;"></i> Herramientas</a>
+            <a href="reporte.html"><i class="fas fa-bug" style="width: 18px;"></i> Reporte de Falla</a>
+            <a href="soporte.html" class="soporte-btn"><i class="fas fa-headset" style="width: 18px;"></i> Soporte en Vivo</a>
+            <a href="contacto.html" class="active-btn" style="margin-top: auto;"><i class="fas fa-envelope" style="width: 18px;"></i> Contacto</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="logo-esquina-derecha">
+            <img src="vector-technical-support-glyph-icons.jpg" alt="Logo">
+        </div>
+
+        <div class="card-contact">
+            <h1 style="color: #242b38; text-align: center; margin-bottom: 5px;">Contáctanos ✉️</h1>
+            <p style="text-align: center; color: #888; margin-bottom: 25px; font-size: 14px;">¿Tienes dudas o requieres una cotización especial? Estamos listos para ayudarte.</p>
+
+            <div class="contact-container">
+                
+                <div class="contact-info-panel">
+                    <div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="info-text">
+                                <h3>Correo de Soporte</h3>
+                                <p>contacto@apexsoporte.com</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info-text">
+                                <h3>Ubicación</h3>
+                                <p>Taller Central de Soporte</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fas fa-bolt"></i>
+                            <div class="info-text">
+                                <h3>Tiempo de respuesta</h3>
+                                <p>Menos de 24 horas hábiles</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-box">
+                        <h4>¡Síguenos en nuestras redes!</h4>
+                        <div class="social-icons">
+                            <a href="https://www.facebook.com/alexisdorian?mibextid=ZbWKwL" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/pexsoporte_tecnico?igsh=MXFmbzZpb3VrN2dkeQ==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@hernandez4046_h?_r=1" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form">
+                    <input type="text" placeholder="Tu Nombre Completo" required>
+                    <input type="email" placeholder="Tu Correo Electrónico" required>
+                    <textarea placeholder="Cuéntanos a detalle en qué consiste la falla de tu equipo o tu consulta..." rows="5" style="resize: none;" required></textarea>
+                    <button type="button" class="btn-send" onclick="alert('¡Mensaje enviado con éxito!')">Enviar Mensaje</button>
+                </form>
+
+            </div>
+        </div>
+
+        <div class="firma-creador">creador por Santiago Hernandez Hernandez</div>
+    </main>
+
+</body>
+</html>
